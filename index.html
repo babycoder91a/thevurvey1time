@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Grocery Shopping Survey</title>
+  <style>
+    /* Background: Red, White, Blue stripes */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to bottom, #B22234 0%, #FFFFFF 33%, #3C3B6E 66%, #FFFFFF 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background-color: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #3C3B6E;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    .question {
+      margin-bottom: 20px;
+    }
+
+    button {
+      background-color: #B22234;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #8B1A26;
+    }
+
+    .optional {
+      font-weight: normal;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Online Grocery Shopping Survey</h1>
+    <p>Please complete this survey. It should take 10–15 minutes. All responses are anonymous.</p>
+    
+    <form id="surveyForm">
+
+      <!-- Section 1: Background -->
+      <h2>Shopper Background</h2>
+
+      <div class="question">
+        <label>How often do you shop for groceries?</label>
+        <input type="radio" name="frequency" value="Multiple times per week" required> Multiple times per week<br>
+        <input type="radio" name="frequency" value="Once per week"> Once per week<br>
+        <input type="radio" name="frequency" value="Every two weeks"> Every two weeks<br>
+        <input type="radio" name="frequency" value="Once per month"> Once per month<br>
+        <input type="radio" name="frequency" value="Less often"> Less often
+      </div>
+
+      <div class="question">
+        <label>Household size:</label>
+        <input type="radio" name="household" value="1" required> 1<br>
+        <input type="radio" name="household" value="2"> 2<br>
+        <input type="radio" name="household" value="3–4"> 3–4<br>
+        <input type="radio" name="household" value="5 or more"> 5 or more
+      </div>
+
+      <div class="question">
+        <label>Age range:</label>
+        <select name="age" required>
+          <option value="">Select your age</option>
+          <option value="Under 18">Under 18</option>
+          <option value="18–24">18–24</option>
+          <option value="25–34">25–34</option>
+          <option value="35–44">35–44</option>
+          <option value="45–54">45–54</option>
+          <option value="55–64">55–64</option>
+          <option value="65 or older">65 or older</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>Comfort with technology:</label>
+        <select name="tech" required>
+          <option value="">Select one</option>
+          <option value="Very comfortable">Very comfortable</option>
+          <option value="Somewhat comfortable">Somewhat comfortable</option>
+          <option value="Neutral">Neutral</option>
+          <option value="Somewhat uncomfortable">Somewhat uncomfortable</option>
+          <option value="Very uncomfortable">Very uncomfortable</option>
+        </select>
+      </div>
+
+      <!-- Section 2: Online Grocery Usage -->
+      <h2>Online Grocery Usage</h2>
+
+      <div class="question">
+        <label>Have you ever used an online grocery shopping service?</label>
+        <input type="radio" name="usedOnline" value="Yes" required> Yes<br>
+        <input type="radio" name="usedOnline" value="No"> No
+      </div>
+
+      <div class="question">
+        <label>If yes, how often?</label>
+        <input type="radio" name="onlineFreq" value="Weekly"> Weekly<br>
+        <input type="radio" name="onlineFreq" value="Biweekly"> Biweekly<br>
+        <input type="radio" name="onlineFreq" value="Monthly"> Monthly<br>
+        <input type="radio" name="onlineFreq" value="Occasionally"> Occasionally<br>
+        <input type="radio" name="onlineFreq" value="Rarely"> Rarely
+      </div>
+
+      <div class="question">
+        <label>If no, why not? <span class="optional">(Select all that apply)</span></label>
+        <input type="checkbox" name="noOnline" value="Prefer shopping in person"> Prefer shopping in person<br>
+        <input type="checkbox" name="noOnline" value="Concerned about product quality"> Concerned about product quality<br>
+        <input type="checkbox" name="noOnline" value="Delivery or service fees"> Delivery or service fees<br>
+        <input type="checkbox" name="noOnline" value="Lack of awareness"> Lack of awareness<br>
+        <input type="checkbox" name="noOnline" value="Technology concerns"> Technology concerns<br>
+        <input type="checkbox" name="noOnline" value="Other"> Other
+      </div>
+
+      <!-- Section 3: Products and Features -->
+      <h2>Products and Features</h2>
+
+      <div class="question">
+        <label>Which products would you buy online? <span class="optional">(Select all that apply)</span></label>
+        <input type="checkbox" name="products" value="Pantry staples"> Pantry staples<br>
+        <input type="checkbox" name="products" value="Fresh produce"> Fresh produce<br>
+        <input type="checkbox" name="products" value="Meat and seafood"> Meat and seafood<br>
+        <input type="checkbox" name="products" value="Dairy and eggs"> Dairy and eggs<br>
+        <input type="checkbox" name="products" value="Frozen foods"> Frozen foods<br>
+        <input type="checkbox" name="products" value="Household items"> Household items<br>
+        <input type="checkbox" name="products" value="Personal care items"> Personal care items
+      </div>
+
+      <div class="question">
+        <label>Importance of ingredient lists/nutrition info:</label>
+        <select name="ingredients" required>
+          <option value="">Select one</option>
+          <option value="Very important">Very important</option>
+          <option value="Somewhat important">Somewhat important</option>
+          <option value="Neutral">Neutral</option>
+          <option value="Not very important">Not very important</option>
+          <option value="Not important at all">Not important at all</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>How likely are you to use "favorites/reorder" features?</label>
+        <select name="favorites" required>
+          <option value="">Select one</option>
+          <option value="Very likely">Very likely</option>
+          <option value="Likely">Likely</option>
+          <option value="Neutral">Neutral</option>
+          <option value="Unlikely">Unlikely</option>
+          <option value="Very unlikely">Very unlikely</option>
+        </select>
+      </div>
+
+      <!-- Section 4: Delivery -->
+      <h2>Delivery & Pickup Preferences</h2>
+
+      <div class="question">
+        <label>Preferred fulfillment method:</label>
+        <input type="radio" name="fulfillment" value="Home delivery" required> Home delivery<br>
+        <input type="radio" name="fulfillment" value="Curbside pickup"> Curbside pickup<br>
+        <input type="radio" name="fulfillment" value="In-store pickup"> In-store pickup<br>
+        <input type="radio" name="fulfillment" value="No preference"> No preference
+      </div>
+
+      <div class="question">
+        <label>Expected delivery timeframe:</label>
+        <select name="deliveryTime" required>
+          <option value="">Select one</option>
+          <option value="Same day">Same day</option>
+          <option value="Next day">Next day</option>
+          <option value="Within 2–3 days">Within 2–3 days</option>
+          <option value="No specific timeframe">No specific timeframe</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>Reasonable delivery/pickup fee:</label>
+        <select name="deliveryFee" required>
+          <option value="">Select one</option>
+          <option value="Free only">Free only</option>
+          <option value="Under $5">Under $5</option>
+          <option value="$5–$10">$5–$10</option>
+          <option value="Over $10">Over $10</option>
+        </select>
+      </div>
+
+      <!-- Section 5: Incentives -->
+      <h2>Incentives & Repeated Purchases</h2>
+
+      <div class="question">
+        <label>Importance of online-only sales/discounts:</label>
+        <select name="sales" required>
+          <option value="">Select one</option>
+          <option value="Very important">Very important</option>
+          <option value="Somewhat important">Somewhat important</option>
+          <option value="Neutral">Neutral</option>
+          <option value="Not important">Not important</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>Likelihood of repeat purchases if convenient and reliable:</label>
+        <select name="repeat" required>
+          <option value="">Select one</option>
+          <option value="Very likely">Very likely</option>
+          <option value="Likely">Likely</option>
+          <option value="Neutral">Neutral</option>
+          <option value="Unlikely">Unlikely</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>Which incentives would encourage you? <span class="optional">(Select all that apply)</span></label>
+        <input type="checkbox" name="incentives" value="Free delivery"> Free delivery<br>
+        <input type="checkbox" name="incentives" value="Loyalty rewards"> Loyalty rewards<br>
+        <input type="checkbox" name="incentives" value="Digital coupons"> Digital coupons<br>
+        <input type="checkbox" name="incentives" value="First-time user discount"> First-time user discount<br>
+        <input type="checkbox" name="incentives" value="Personalized recommendations"> Personalized recommendations
+      </div>
+
+      <!-- Section 6: Issues & Feedback -->
+      <h2>User Issues & Feedback</h2>
+
+      <div class="question">
+        <label>Concerns about online grocery shopping: <span class="optional">(Select all that apply)</span></label>
+        <input type="checkbox" name="concerns" value="Incorrect or missing items"> Incorrect or missing items<br>
+        <input type="checkbox" name="concerns" value="Product freshness"> Product freshness<br>
+        <input type="checkbox" name="concerns" value="Substitutions"> Substitutions<br>
+        <input type="checkbox" name="concerns" value="Cost"> Cost<br>
+        <input type="checkbox" name="concerns" value="Delivery reliability"> Delivery reliability<br>
+        <input type="checkbox" name="concerns" value="Website/app usability"> Website/app usability
+      </div>
+
+      <div class="question">
+        <label>Additional feedback (optional):</label>
+        <textarea name="feedback" rows="4" placeholder="Share any thoughts here..."></textarea>
+      </div>
+
+      <div style="text-align:center;">
+        <button type="submit">Submit Survey</button>
+      </div>
+
+      <p id="successMsg" class="success"></p>
+
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('surveyForm');
+    const successMsg = document.getElementById('successMsg');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const requiredFields = ['frequency', 'household', 'age', 'tech', 'usedOnline', 'fulfillment', 'deliveryTime', 'deliveryFee', 'sales', 'repeat', 'ingredients', 'favorites'];
+      for (let field of requiredFields) {
+        if (!form[field].value) {
+          alert("Please fill all required fields.");
+          return;
+        }
+      }
+
+      const formData = new FormData(form);
+      const data = {};
+      for (let [key, value] of formData.entries()) {
+        if (data[key]) {
+          if (Array.isArray(data[key])) {
+            data[key].push(value);
+          } else {
+            data[key] = [data[key], value];
+          }
+        } else {
+          data[key] = value;
+        }
+      }
+
+      console.log("Survey Data:", data);
+      successMsg.textContent = "Thank you for completing the survey! Your responses have been recorded.";
+      form.reset();
+      window.scrollTo(0,0);
+    });
+  </script>
+
+</body>
+</html>
